@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart QR Lost & Found Tag</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">🛡️ SmartTag Pro</div>
+            <h1>Anti-Lost QR Code Generator</h1>
+            <p class="dev-tag">DEVELOPED BY: SAIM AMIN</p>
+        </header>
+
+        <main class="dashboard">
+            <section class="card form-card">
+                <h2>📋 Generate Your Smart Tag</h2>
+                <p class="instruction">Enter your details to generate a secure QR code for your Bike, Wallet, or Keys.</p>
+                
+                <div class="input-group">
+                    <label for="owner-name">Owner Name</label>
+                    <input type="text" id="owner-name" placeholder="e.g., Saim Amin" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="item-type">Item Type</label>
+                    <select id="item-type">
+                        <option value="🏍️ Honda CD-70 / CG-125">Motorcycle 🏍️</option>
+                        <option value="💼 Wallet / Documents">Wallet 💼</option>
+                        <option value="🔑 Keychain / Household Keys">Keychain / Keys 🔑</option>
+                        <option value="💻 Laptop / Backpack">Backpack / Laptop 💻</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone-number">WhatsApp Number (For Finder)</label>
+                    <input type="tel" id="phone-number" placeholder="e.g., 923001234567" required>
+                    <small>Format: 923xxxxxxxx (Without + or 0)</small>
+                </div>
+
+                <button id="btn-generate" class="main-btn">Generate Smart Tag 🔥</button>
+            </section>
+
+            <section class="card preview-card">
+                <h2>🔍 Live Preview Tag</h2>
+                <div class="tag-box" id="printable-tag">
+                    <div class="tag-header">
+                        <span id="preview-item">🏍️ Motorcycle Tag</span>
+                    </div>
+                    
+                    <div id="qrcode-container">
+                        <div class="placeholder-qr">QR Code Will Appear Here</div>
+                    </div>
+
+                    <p class="scan-instruction">📢 IF FOUND, SCAN TO CONTACT OWNER</p>
+                    <div class="tag-footer">Protected by SmartTag</div>
+                </div>
+
+                <button id="btn-download" class="sec-btn" disabled>Download Tag Image 📥</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Securing Pakistani Middle-Class Assets 🇵🇰 | 100% Free & Secure</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

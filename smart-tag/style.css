@@ -1,0 +1,240 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --accent-green: #4ade80;
+    --accent-blue: #38bdf8;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- 2. Container Layout --- */
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* --- 3. Header & SAIM AMIN Branding --- */
+header {
+    text-align: center;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 20px;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.dev-tag {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--accent-green);
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+    letter-spacing: 1px;
+}
+
+/* --- 4. Main Dashboard Grid --- */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+    font-size: 1.3rem;
+    color: var(--text-main);
+}
+
+.instruction {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* --- 5. Inputs & Form Elements --- */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--accent-blue);
+}
+
+.input-group small {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* --- 6. Buttons --- */
+.main-btn {
+    background-color: var(--accent-blue);
+    color: #0f172a;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.main-btn:hover {
+    background-color: #0ea5e9;
+}
+
+.main-btn:active, .sec-btn:active {
+    transform: scale(0.98);
+}
+
+.sec-btn {
+    background-color: transparent;
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sec-btn:hover:not(:disabled) {
+    background-color: var(--accent-green);
+    color: #0f172a;
+}
+
+.sec-btn:disabled {
+    border-color: #334155;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* --- 7. Printable QR Tag Box --- */
+.tag-box {
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border: 3px dashed #cbd5e1;
+}
+
+.tag-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #000000;
+    width: 100%;
+    padding-bottom: 5px;
+}
+
+#qrcode-container {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.placeholder-qr {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.scan-instruction {
+    font-size: 0.85rem;
+    font-weight: 800;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.tag-footer {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* --- 8. Footer --- */
+footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
